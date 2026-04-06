@@ -1,6 +1,7 @@
 # Sales Pipeline Intelligence Dashboard
 
 A locally-hosted web application that provides sales managers and representatives with real-time visibility into pipeline health, deal progression, revenue forecasting, and team performance metrics.
+This application is for DEMO purposes only. Check the pre-recorded demo in the DEMO folder.
 
 ## Features
 
