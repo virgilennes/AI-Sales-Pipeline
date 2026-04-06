@@ -54,9 +54,29 @@ def _create_users(db: Session) -> List[User]:
     """
     users = []
     
-    # Create 8 sales reps distributed across regions
+    # Create Dani Hill as top performer (East region)
+    dani_hill = User(
+        username="dani.hill",
+        password_hash=_hash_password("password123"),
+        role="sales_rep",
+        region="East",
+        quota=Decimal(1000000)
+    )
+    users.append(dani_hill)
+    
+    # Create KJ as sales rep (East region)
+    kj = User(
+        username="kj",
+        password_hash=_hash_password("password123"),
+        role="sales_rep",
+        region="East",
+        quota=Decimal(750000)
+    )
+    users.append(kj)
+    
+    # Create remaining 6 sales reps distributed across regions
     reps_per_region = {
-        "East": 3,
+        "East": 1,  # Already have Dani and KJ in East
         "West": 3,
         "Central": 2
     }
@@ -120,16 +140,70 @@ def _create_deals(db: Session, sales_reps: List[User]) -> List[Deal]:
     deals = []
     num_deals = random.randint(50, 60)  # Generate 50-60 deals
     
+    # Find Dani Hill and KJ
+    dani_hill = next((u for u in sales_reps if u.username == "dani.hill"), None)
+    kj = next((u for u in sales_reps if u.username == "kj"), None)
+    
     # Ensure at least one deal per stage
     stage_counts = {stage: 0 for stage in STAGES}
     
-    for i in range(num_deals):
+    # Create Acme Corp at-risk deal for KJ first
+    if kj:
+        acme_deal = Deal(
+            deal_name="Acme Corp - Enterprise Software",
+            value=Decimal(350000),
+            owner_id=kj.id,
+            account_name="Acme Corporation",
+            stage="Negotiation",
+            probability=65,
+            close_date=date.today() + timedelta(days=30),
+            region=kj.region,
+            product_line="Enterprise Software",
+            close_date_changes=3,  # At-risk indicator
+            engagement_score=55,
+            created_at=datetime.utcnow() - timedelta(days=45)
+        )
+        deals.append(acme_deal)
+        stage_counts["Negotiation"] += 1
+    
+    # Create high-value deals for Dani Hill (10 deals, mostly in later stages)
+    if dani_hill:
+        dani_stages = ["Proposal", "Negotiation", "Negotiation", "Closed", "Closed", 
+                       "Closed", "Closed", "Closed", "Proposal", "Negotiation"]
+        for idx, stage in enumerate(dani_stages):
+            # High-value deals for Dani ($200k - $500k)
+            value = Decimal(random.randint(200000, 500000))
+            prob_min, prob_max = STAGE_PROBABILITIES[stage]
+            probability = random.randint(prob_min, prob_max)
+            
+            deal = Deal(
+                deal_name=f"{random.choice(ACCOUNT_NAMES)} - {random.choice(PRODUCT_LINES)}",
+                value=value,
+                owner_id=dani_hill.id,
+                account_name=random.choice(ACCOUNT_NAMES),
+                stage=stage,
+                probability=probability,
+                close_date=date.today() + timedelta(days=random.randint(1, 60)),
+                region=dani_hill.region,
+                product_line=random.choice(PRODUCT_LINES),
+                close_date_changes=random.randint(0, 1),
+                engagement_score=random.randint(70, 95),
+                created_at=datetime.utcnow() - timedelta(days=random.randint(10, 60))
+            )
+            deals.append(deal)
+            stage_counts[stage] += 1
+    
+    # Create remaining deals for other reps
+    other_reps = [r for r in sales_reps if r.username not in ["dani.hill", "kj"]]
+    remaining_deals = num_deals - len(deals)
+    
+    for i in range(remaining_deals):
         # Select owner (sales rep)
-        owner = random.choice(sales_reps)
+        owner = random.choice(other_reps) if other_reps else random.choice(sales_reps)
         
         # Select stage (ensure distribution)
-        if i < len(STAGES):
-            # First 5 deals: one per stage
+        if i < len(STAGES) and stage_counts[STAGES[i]] == 0:
+            # Ensure at least one deal per stage
             stage = STAGES[i]
         else:
             # Remaining deals: weighted distribution (more in early stages)

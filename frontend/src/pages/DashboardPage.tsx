@@ -283,7 +283,7 @@ const dealsByStageDetails = {
     { name: 'Chi Technologies', value: 88000, owner: 'Michael Chen', daysInStage: 12, nextAction: 'Address pricing questions' },
     { name: 'Psi Solutions', value: 102000, owner: 'Emily Rodriguez', daysInStage: 15, nextAction: 'Customize proposal terms' },
     { name: 'Omega Corp', value: 78000, owner: 'David Kim', daysInStage: 20, nextAction: 'Follow up on proposal review' },
-    { name: 'Acme Corp', value: 125000, owner: 'Sarah Johnson', daysInStage: 22, nextAction: 'Re-engage decision maker' },
+    { name: 'Acme Corp', value: 125000, owner: 'KJ', daysInStage: 22, nextAction: 'Re-engage decision maker' },
     { name: 'Zenith Industries', value: 32000, owner: 'Michael Chen', daysInStage: 10, nextAction: 'Schedule proposal presentation' },
   ],
   'Negotiation': [
@@ -308,7 +308,7 @@ const atRiskDeals = [
     value: 125000,
     stage: 'Proposal',
     probability: 65,
-    owner: 'Sarah Johnson',
+    owner: 'KJ',
     account: 'Acme Corporation',
     closeDate: '2024-03-12',
     region: 'East',
@@ -370,6 +370,32 @@ const atRiskDeals = [
 const topPerformers = [
   {
     id: 1,
+    name: 'Dani Hill',
+    deals: 15,
+    value: 750000,
+    quota: 95,
+    avatar: '🌟',
+    role: 'Top Sales Executive',
+    region: 'East',
+    email: 'dani.hill@company.com',
+    phone: '(555) 999-0001',
+    dealsWon: 10,
+    dealsInProgress: 5,
+    avgDealSize: 50000,
+    activities: {
+      calls: 180,
+      emails: 320,
+      meetings: 42,
+    },
+    recentWins: [
+      { name: 'Global Tech Inc', value: 125000, date: '2024-02-28' },
+      { name: 'Enterprise Systems', value: 98000, date: '2024-02-24' },
+      { name: 'Digital Dynamics', value: 87000, date: '2024-02-19' },
+    ],
+    strengths: 'Outstanding relationship builder with C-level executives. Exceptional closer with highest quota attainment. Consistently top performer.',
+  },
+  {
+    id: 2,
     name: 'Sarah Johnson',
     deals: 12,
     value: 580000,
@@ -395,7 +421,7 @@ const topPerformers = [
     strengths: 'Excellent at building relationships with C-level executives. Strong technical knowledge. Consistently exceeds quota.',
   },
   {
-    id: 2,
+    id: 3,
     name: 'Michael Chen',
     deals: 10,
     value: 520000,
@@ -421,7 +447,7 @@ const topPerformers = [
     strengths: 'Expert in cloud solutions. Great at handling complex technical negotiations. Strong closer.',
   },
   {
-    id: 3,
+    id: 4,
     name: 'Emily Rodriguez',
     deals: 9,
     value: 445000,
@@ -447,7 +473,7 @@ const topPerformers = [
     strengths: 'Exceptional at consultative selling. Strong pipeline management. High customer satisfaction scores.',
   },
   {
-    id: 4,
+    id: 5,
     name: 'David Kim',
     deals: 8,
     value: 390000,

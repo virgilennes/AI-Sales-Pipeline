@@ -79,7 +79,7 @@ Your pipeline is healthy with strong coverage. However, I recommend focusing on 
       type: 'ai',
       text: `I've identified 3 deals that are currently at-risk:
 
-### 1. Acme Corp - Enterprise License ($125K)
+### 1. Acme Corp - Enterprise License ($125K) - Owner: KJ
 - **Risk**: No activity in 18 days
 - **Recommendation**: Immediate re-engagement required
 
@@ -110,30 +110,30 @@ Your pipeline is healthy with strong coverage. However, I recommend focusing on 
       type: 'ai',
       text: `Your top performers this quarter are:
 
-### 1. Sarah Johnson - 85% quota attainment
+### 1. Dani Hill - 95% quota attainment 🌟
+- 15 active deals worth $750K
+- 10 deals won, avg deal size $50K
+- **Strength**: Outstanding C-level relationships & exceptional closer
+
+### 2. Sarah Johnson - 85% quota attainment
 - 12 active deals worth $580K
 - 8 deals won, avg deal size $48K
 - **Strength**: C-level relationships
 
-### 2. Michael Chen - 78% quota attainment
+### 3. Michael Chen - 78% quota attainment
 - 10 active deals worth $520K
 - 6 deals won, avg deal size $52K
 - **Strength**: Cloud solutions expert
 
-### 3. Emily Rodriguez - 72% quota attainment
-- 9 active deals worth $445K
-- 5 deals won, avg deal size $49K
-- **Strength**: Consultative selling
-
-All three are on track to exceed quota this quarter.`,
+Dani Hill is leading the team with exceptional performance this quarter.`,
       chart: {
         type: 'bar',
         title: 'Quota Attainment by Rep',
         data: [
+          { name: 'Dani H.', quota: 95, target: 100 },
           { name: 'Sarah J.', quota: 85, target: 100 },
           { name: 'Michael C.', quota: 78, target: 100 },
           { name: 'Emily R.', quota: 72, target: 100 },
-          { name: 'David K.', quota: 68, target: 100 },
         ],
       },
     };
@@ -202,19 +202,19 @@ You're currently at **147% of quota** for the most likely scenario. The forecast
       type: 'ai',
       text: `Regional performance breakdown:
 
-### East Region: $980K pipeline (40%)
-- 14 deals, avg size $70K
-- Top performer: Sarah Johnson
+### East Region: $1.15M pipeline (42%)
+- 16 deals, avg size $72K
+- Top performer: Dani Hill 🌟
 
-### West Region: $850K pipeline (35%)
+### West Region: $850K pipeline (31%)
 - 12 deals, avg size $71K
 - Top performer: Michael Chen
 
-### Central Region: $620K pipeline (25%)
+### Central Region: $620K pipeline (27%)
 - 9 deals, avg size $69K
 - Top performer: Emily Rodriguez
 
-East region is leading in total value, but all regions have similar average deal sizes. **West region has the highest close rate at 58%**.`,
+East region is leading in total value with Dani Hill driving exceptional performance. **East region has the highest close rate at 62%**.`,
       chart: {
         type: 'pie',
         title: 'Pipeline Value by Region',

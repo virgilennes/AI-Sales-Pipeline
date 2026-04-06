@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:8000';
 import {
   Box,
   Button,
@@ -19,20 +20,29 @@ const LoginPage: React.FC = () => {
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
     setSuccess(false);
 
-    // Hardcoded authentication check
-    if (username === 'Virgil' && password === 'password') {
-      // Store token in localStorage
-      localStorage.setItem('authToken', 'authenticated');
+    try {
+      const res = await fetch(`${API_BASE}/api/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }),
+      });
+
+      if (!res.ok) {
+        setError('Invalid username or password. Please try again.');
+        return;
+      }
+
+      const data = await res.json();
+      localStorage.setItem('authToken', data.token);
+      localStorage.setItem('authUser', JSON.stringify(data.user));
       setSuccess(true);
-      // In a real app, this would redirect to dashboard
-      // For now, just show success message
-    } else {
-      setError('Invalid username or password. Please try again.');
+    } catch {
+      setError('Unable to connect to server. Please try again.');
     }
   };
 
@@ -204,7 +214,7 @@ const LoginPage: React.FC = () => {
 
           <Box sx={{ mt: 4, textAlign: 'center' }}>
             <Typography variant="body2" color="text.secondary">
-              Demo Credentials: <strong>Virgil</strong> / <strong>password</strong>
+              Use your assigned credentials to sign in.
             </Typography>
           </Box>
         </Paper>
